@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Builds the JRG Roofing static site into this folder.  Run:  python3 build.py
 All copy is taken from www.jrgroofing.ie.  Edit the data below and re-run."""
-import html, json, os
+import html, json, os, re
+from content_areas import AREAS as AREA, ORDER as AREA_ORDER, SVC_LP, LP_COUNTIES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.jrgroofing.ie/'
-V = '6'
+V = '8'
 HERO_TAG = '<p class="m-tag">Local roofing contractors serving Dublin</p>'
 GREVIEWS = 'https://maps.app.goo.gl/XJyvudPr72qR9xpT7'
 TEL, TEL_H = '+353852222047', '085 222 2047'
@@ -270,7 +271,7 @@ GALLERY = ['jrg-roofing-work-%02d' % n for n in range(1, 23)]
 
 # ---------------------------------------------------------------- shared chunks
 def head(R, title, desc, path, ld=None, pre=''):
-    url = SITE + path
+    url = (SITE + path).rstrip('/') if path else SITE
     ld = [BUSINESS] + (ld or [])
     return f'''<!doctype html>
 <html lang="en-IE" class="no-js">
@@ -313,11 +314,11 @@ def header(R, cur):
 <div class="tb-r"><a href="mailto:{MAIL}">{MAILI}{MAIL}</a><a href="{WA}" target="_blank" rel="noopener">{WAI}WhatsApp: {TEL_H}</a><a href="tel:{TEL}">{PHONE}Call: {TEL_H}</a></div></div></div>
 <header class="hdr" id="hdr"><div class="wrap">
 <a class="logo" href="{R or './'}" aria-label="JRG Roofing home"><img src="{R}assets/img/logo-light.webp" width="710" height="375" alt="JRG Roofing"></a>
-<ul class="nav"><li>{a('', 'Home')}</li><li><button type="button" aria-haspopup="true">Roofing{DOWN}</button><div class="drop">{d1}</div></li><li><button type="button" aria-haspopup="true">Roofline &amp; More{DOWN}</button><div class="drop">{d2}</div></li><li>{a('gallery', 'Gallery')}</li><li>{a('contact', 'Contact')}</li></ul>
+<ul class="nav"><li>{a('', 'Home')}</li><li><button type="button" aria-haspopup="true">Roofing{DOWN}</button><div class="drop">{d1}</div></li><li><button type="button" aria-haspopup="true">Roofline &amp; More{DOWN}</button><div class="drop">{d2}</div></li><li>{a('areas', 'Areas')}</li><li>{a('gallery', 'Gallery')}</li><li>{a('contact', 'Contact')}</li></ul>
 <div class="hdr-cta"><a class="hdr-tel" href="tel:{TEL}" aria-label="Call {TEL_H}">{PHONE}<span>{TEL_H}</span></a><a class="btn btn-red btn-sm" href="#quote">Get a free quote</a>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </div></header>
-<nav class="mnav" id="mnav" aria-label="Mobile">{a('', 'Home')}{a('roofing')}<div class="sub">{''.join(a(s) for s in NAV1[1:])}</div>{a('fascia-soffits-gutters', 'Roofline & More')}<div class="sub">{d2}</div>{a('gallery', 'Gallery')}{a('contact', 'Contact')}<a class="btn btn-red" href="tel:{TEL}">{PHONE}Call {TEL_H}</a></nav>
+<nav class="mnav" id="mnav" aria-label="Mobile">{a('', 'Home')}{a('roofing')}<div class="sub">{''.join(a(s) for s in NAV1[1:])}</div>{a('fascia-soffits-gutters', 'Roofline & More')}<div class="sub">{d2}</div>{a('areas', 'Areas We Cover')}{a('gallery', 'Gallery')}{a('contact', 'Contact')}<a class="btn btn-red" href="tel:{TEL}">{PHONE}Call {TEL_H}</a></nav>
 '''
 
 STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>'
@@ -336,8 +337,8 @@ def qcard(page, id_='quote', tag='h2'):
 <div><label for="{id_}-s">What do you need?</label><select id="{id_}-s" name="service"><option value="">Choose…</option>{o}</select></div></div>
 <div><label for="{id_}-m">Details <small>(optional)</small></label><textarea id="{id_}-m" name="message" rows="2" maxlength="1500" placeholder="e.g. leak above the back bedroom"></textarea></div>
 <p class="err" role="alert"></p>
-<button class="btn btn-red btn-block" type="submit">{WAI}<span>Send my request on WhatsApp</span></button>
-<button type="button" class="wa-alt" data-alt>{MAILI}<span>or send it by email instead</span></button>
+<button class="btn btn-red btn-block" type="submit"><span>Send my free quote request</span>{ARR0}</button>
+<button type="button" class="wa-alt" data-alt>{WAI}<span>or send it on WhatsApp instead</span></button>
 </form>
 <p class="form-note">{SHIELD} Fully insured · Available 24/7 · or call <a href="tel:{TEL}">{TEL_H}</a></p></div>'''
 
@@ -376,10 +377,10 @@ def footer(R):
 <p>Fully insured · Available 24/7</p></div>
 <div><h4>Roofing</h4><ul>{''.join(li(s) for s in NAV1)}</ul></div>
 <div><h4>Roofline &amp; More</h4><ul>{''.join(li(s) for s in NAV2)}</ul></div>
-<div><h4>Company</h4><ul><li><a href="{R or './'}">Home</a></li>{li('gallery', 'Gallery')}{li('contact', 'Contact')}{li('accessibility-statement', 'Accessibility Statement')}</ul></div>
+<div><h4>Company</h4><ul><li><a href="{R or './'}">Home</a></li>{li('gallery', 'Gallery')}{li('areas', 'Areas We Cover')}{li('contact', 'Contact')}{li('privacy-policy', 'Privacy Policy')}{li('accessibility-statement', 'Accessibility Statement')}</ul></div>
 <div><h4>Contact</h4><ul class="f-contact"><li>{PHONE}<a href="tel:{TEL}">+353 85 222 2047</a></li><li>{PHONE}<a href="tel:+35345574013">+353 45 574 013 (Kildare)</a></li><li>{PHONE}<a href="tel:+35315394377">+353 1 539 4377 (Dublin)</a></li><li>{MAILI}<a href="mailto:{MAIL}">{MAIL}</a></li><li>{PIN}<span>Naas, Kildare, Ireland</span></li><li>{CLOCK}<span>Available 24/7</span></li></ul>
 <p class="f-btns"><a class="btn btn-red btn-sm" href="#quote">Get a free quote</a><a class="btn btn-wa btn-sm" href="{WA}" target="_blank" rel="noopener">{WAI}WhatsApp us</a></p></div>
-</div><div class="f-bot"><span>© <span id="yr">2026</span> JRG Roofing · <a href="{R}accessibility-statement/">Accessibility Statement</a></span>
+</div><div class="f-areas"><h4>Roofers near you</h4><p>{' · '.join(f'<a href="{R}roofers-{a}/">{e(AREA[a]["name"])}</a>' for a in AREA_ORDER)}</p></div><div class="f-bot"><span>© <span id="yr">2026</span> JRG Roofing · <a href="{R}privacy-policy/">Privacy Policy</a> · <a href="{R}accessibility-statement/">Accessibility Statement</a></span>
 <a class="credit" href="https://almlabmarketing.com" target="_blank" rel="noopener">Website by <img src="{R}assets/img/almlab-credit.png" alt="AlmLab" loading="lazy"></a></div></div></footer>
 <a class="wa-fab" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp JRG Roofing on {TEL_H}">{WAI}<span>WhatsApp us<small>{TEL_H}</small></span></a>
 <div class="mbar"><a class="btn btn-red" href="tel:{TEL}">{PHONE}Call now</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WAI}WhatsApp</a></div>
@@ -396,18 +397,24 @@ def img(R, name, alt, thumb=False, sizes='(max-width:980px) 92vw, 580px', lazy=T
 def gal(R, names, extra='', start=1):
     return f'<div class="gal {extra}" data-lb>' + ''.join(
         f'<a href="{R}assets/img/{n}.webp">{img(R, n, f"Roofing work by JRG Roofing – photo {i}", thumb=True)}</a>' for i, n in enumerate(names, start)) + '</div>'
-def sub_hero(R, bg, crumb, eyebrow, h1, lead, page, extra=''):
+def sub_hero(R, bg, crumb, eyebrow, h1, lead, page, extra='', tag=None):
     return f'''<main id="main">
 <section class="hero hero-sub"><div class="hero-bg" style="background-image:url({R}assets/img/{bg}.webp)"></div><div class="wrap hero-grid"><div>
 <nav class="crumbs rv" aria-label="Breadcrumb"><a href="{R}">Home</a><span>›</span><span>{e(crumb)}</span></nav>
 <p class="eyebrow rv">{eyebrow}</p><h1 class="split-w">{h1}</h1><p class="lead rv" style="--d:2">{e(lead)}</p>{extra}
 <div class="hero-btns rv" style="--d:4">{call_btns()}</div></div>
-{HERO_TAG}{qcard(page)}</div></section>
+{tag or HERO_TAG}{qcard(page)}</div></section>
 '''
+def fix_links(s):
+    s = re.sub(r'(?<=["( ,])(?:\.\./)+assets/', '/assets/', s)
+    s = re.sub(r'(?<=["( ,])assets/', '/assets/', s)
+    s = re.sub(r'href="(?:\.\./|\./)"', 'href="/"', s)
+    s = re.sub(r'href="(?:\.\./)?([a-z0-9-]+)/(#[^"]*)?"', r'href="/\1\2"', s)
+    return s
 def write(path, s):
     p = os.path.join(HERE, path, 'index.html')
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, 'w', encoding='utf-8').write(s)
+    open(p, 'w', encoding='utf-8').write(fix_links(s))
 TRUST = ['Available 24/7', 'Fully insured', 'Free quotes', 'Dublin', 'Kildare', 'Laois', 'Wicklow']
 
 # ---------------------------------------------------------------- home
@@ -426,7 +433,7 @@ def home():
              ('We check the roof', 'We take a proper look first, so you get honest advice on what actually needs doing.'),
              ('You get a fair quote', 'An accurate, fair quote – with the timeline explained before any work begins.'),
              ('We do the work properly', 'Solid workmanship with reliable materials, and your home left safe and tidy.')]
-    areas = [('Kildare', 'Based in Naas, Kildare.'), ('Dublin', 'Roof repairs, new roofs and 24/7 call-outs.'), ('Laois', 'Roofers Laois homeowners can depend on.'), ('Wicklow', 'Roofing contractors Wicklow locals trust.')]
+    areas = [('kildare', 'Kildare', 'Based in Naas, Kildare.'), ('dublin', 'Dublin', 'Roof repairs, new roofs and 24/7 call-outs.'), ('laois', 'Laois', 'Roofers Laois homeowners can depend on.'), ('wicklow', 'Wicklow', 'Roofing contractors Wicklow locals trust.')]
     s += f'''<main id="main">
 <section class="hero"><div class="hero-bg" style="background-image:url(assets/img/jrg-roofing-work-03.webp)"></div><div class="wrap hero-grid"><div>
 <p class="rv"><span class="pill"><i class="pulse"></i>Available 24/7 · Fully insured</span></p>
@@ -454,9 +461,9 @@ def home():
 <section class="sec dark" id="projects" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Our work</p><h2 class="h2">See our roofing work <em>for yourself</em></h2><p>Photos from JRG Roofing jobs – re-roofs, repairs, ridge and valley work, roof windows and more.</p></div>
 {gal(R, GALLERY[:8], 'prev rv')}
 <div class="cta-row rv" style="justify-content:center"><a class="btn btn-ghost" href="gallery/">Browse the full gallery {ARR}</a></div></div></section>
-<section class="sec light" id="areas"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Areas we cover</p><h2 class="h2">Roofers covering <em>Kildare, Dublin, Laois &amp; Wicklow</em></h2><p>Available in Kildare, Dublin, Laois, Wicklow and the surrounding areas. Not sure if we cover you? Call us and we’ll confirm.</p></div><div class="grid g4">{''.join(f'<div class="area rv" style="--d:{i}"><h3>{PIN}{a}</h3><p>{e(p)}</p></div>' for i, (a, p) in enumerate(areas))}</div></div></section>
+<section class="sec light" id="areas"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Areas we cover</p><h2 class="h2">Roofers covering <em>Kildare, Dublin, Laois &amp; Wicklow</em></h2><p>Available in Kildare, Dublin, Laois, Wicklow and the surrounding areas. Not sure if we cover you? Call us and we’ll confirm.</p></div><div class="grid g4">{''.join(f'<a class="area rv" style="--d:{i}" href="roofers-{sl}/"><h3>{PIN}{a}</h3><p>{e(p)}</p></a>' for i, (sl, a, p) in enumerate(areas))}</div><ul class="chips links rv" style="justify-content:center;margin-top:26px">{''.join(f'<li><a href="roofers-{a}/">{e(AREA[a]["name"])}</a></li>' for a in AREA_ORDER[4:])}</ul><div class="cta-row rv" style="justify-content:center;margin-top:22px"><a class="btn btn-line" href="areas/">All areas we cover {ARR}</a></div></div></section>
 {faq_sec('JRG Roofing <em>FAQ</em>', HOME_FAQ)}{contact_sec(R, 'Home')}''' + footer(R)
-    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(s)
+    write('', s)
 
 # ---------------------------------------------------------------- service pages
 def service(slug):
@@ -532,10 +539,150 @@ def accessibility():
 ''' + contact_sec(R, 'Accessibility Statement') + footer(R)
     write('accessibility-statement', s)
 
+# ---------------------------------------------------------------- area pages (SEO + Google Ads landing pages)
+WHY4 = [(CLOCK, 'Available 24/7', 'Leaks and storm damage don’t wait, so neither do we. Call any time, day or night.'),
+        (SHIELD, 'Fully insured', 'All our work is fully insured and guaranteed.'),
+        (DOC, 'Accurate, fair quotes', 'We take a proper look first, so the price we give is accurate and fair. No hidden costs.'),
+        (HOME, 'Safe and tidy', 'We show up when we say we will, do the work properly and leave your home safe and tidy.')]
+def why_sec(R, where):
+    return f'<section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Why choose JRG Roofing</p><h2 class="h2">Local roofers {e(where)} <em>can depend on</em></h2></div><div class="grid g4">{"".join(f"<div class={chr(34)}card rv{chr(34)} style={chr(34)}--d:{i}{chr(34)}><span class={chr(34)}ico{chr(34)}>{icn}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>" for i, (icn, h, p) in enumerate(WHY4))}</div></div></section>\n'
+def area_chips(R, slugs, title='Other areas we cover'):
+    return f'<section class="sec light" style="padding-block:clamp(40px,5vw,64px)"><div class="wrap"><div class="sec-head c rv" style="margin-bottom:22px"><p class="eyebrow">{title}</p></div><ul class="chips links rv" style="justify-content:center">{"".join(f"<li><a href={chr(34)}{R}roofers-{a}/{chr(34)}>Roofers {e(AREA[a][chr(110)+chr(97)+chr(109)+chr(101)])}</a></li>" for a in slugs)}</ul></div></section>\n'
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
+def svc_ld(name, where, url):
+    return {"@context": "https://schema.org", "@type": "Service", "serviceType": name, "name": f"{name} {where}", "url": SITE + url,
+            "provider": {"@type": "RoofingContractor", "name": "JRG Roofing", "telephone": "+353 85 222 2047", "url": SITE},
+            "areaServed": {"@type": "Place", "name": where}}
+
+def area_page(slug, idx):
+    R, a = '../', AREA[slug]
+    n, url = a['name'], f'roofers-{slug}'
+    faq = [(f'Do you cover {n}?', f'Yes. JRG Roofing covers {a["places"]}. Call {TEL_H} and we’ll confirm we can get to you.'),
+           (f'How quickly can you get to {n} in an emergency?', 'Usually within a few hours, depending on where you are and the time of day. We’re available 24/7 for leaks and storm damage.'),
+           (f'Do you give free quotes in {n}?', 'Yes. We take a proper look at the roof first so the quote we give is accurate and fair – with no hidden costs.'),
+           ('Are you insured?', 'Yes, all our work is fully insured and guaranteed.'),
+           ('Do you repair flat roofs as well as pitched roofs?', 'Yes. We handle slate, tile and flat roofs, including flat roofs on extensions, garages and dormers.')]
+    title = f'Roofers {n} | Roof Repairs {n} | JRG Roofing'
+    desc = f'Local roofers in {n}. JRG Roofing for roof repairs, emergency leaks, gutters, fascia & soffits, chimneys and new roofs in {a["places"]}. Free quotes, 24/7. Call {TEL_H}.'
+    g = lambda k: GALLERY[(idx * 3 + k) % len(GALLERY)]
+    s = head(R, title, desc, url + '/', [faq_ld(faq), crumbs_ld([('Home', ''), ('Areas', 'areas'), (f'Roofers {n}', url)]), svc_ld('Roofing', n, url)]) + header(R, 'areas')
+    s += sub_hero(R, g(0), f'Roofers {n}', f'Roofing contractor · {a["region"]}', f'Roofers in <em>{e(n)}</em>',
+                  f'Need a roofer in {n}? JRG Roofing provides honest advice and solid workmanship – roof repairs, emergency leaks, gutters, chimneys and new roofs. Free quotes and available 24/7.', f'Roofers {n}',
+                  f'<div class="rv" style="--d:3">{checks(["Available 24/7 for emergencies", "Fully insured and guaranteed", f"Free, fair quotes in {n}"])}</div>',
+                  tag=f'<p class="m-tag">Local roofing contractors serving {e(n)}</p>')
+    s += marq(['Available 24/7', 'Fully insured', 'Free quotes', n, 'Roof repairs', 'Gutters', 'Chimneys', 'New roofs'])
+    s += f"""<section class="sec light"><div class="wrap split">
+<div><div class="sec-head rv" style="margin-bottom:0"><p class="eyebrow">Roofing in {e(n)}</p><h2 class="h2">Your local roofers in <em>{e(n)}</em></h2>{''.join(f'<p>{e(x)}</p>' for x in a['intro'])}</div>
+<div class="note rv"><p>Call <a href="tel:{TEL}">{TEL_H}</a> or WhatsApp us a photo of the problem for a quick, honest answer.</p></div>
+<div class="cta-row rv"><a class="btn btn-dark" href="#quote">Get a free quote {ARR}</a><a class="btn btn-line" href="tel:{TEL}">Call {TEL_H}</a></div></div>
+<div class="fig-col frame rv r"><div class="fig">{img(R, g(1), f'Roofing work by JRG Roofing, roofers covering {n}')}</div></div>
+</div></section>
+<section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Common jobs</p><h2 class="h2">Roofing jobs we do in <em>{e(n)}</em></h2></div><div class="card wide rv"><ul class="tick cols">{''.join(f'<li>{CHECK}<span>{e(x)}</span></li>' for x in a['jobs'])}</ul></div></div></section>
+"""
+    cards = ''.join(f'<a class="svc rv" style="--d:{i % 3}" href="{R}{sl}/">{img(R, sl, lab + " by JRG Roofing", thumb=True)}<span class="n">{i + 1:02d}</span><h3>{e(lab)}</h3><p>{e(blurb)}</p><span class="more">Learn more {ARR0}</span></a>'
+                    for i, (sl, lab, blurb) in enumerate(SERVICES[1:]))
+    s += f'<section class="sec light"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Our services</p><h2 class="h2">Roofing services in <em>{e(n)}</em></h2><p>Every job gets the same care and attention, big or small.</p></div><div class="grid g3">{cards}</div></div></section>\n'
+    s += why_sec(R, n)
+    s += band(R, f'Roof leak or storm damage in {e(n)}?', 'Get in touch now – our 24/7 team is ready to help.', 'Emergency call-outs')
+    s += faq_sec(f'Roofers {e(n)} <em>FAQ</em>', faq)
+    s += area_chips(R, a['near'] + [x for x in ('dublin', 'kildare') if x != slug and x not in a['near']])
+    s += contact_sec(R, f'Roofers {n}') + footer(R)
+    write(url, s)
+
+def lp_page(stem, label, base, blurb, county):
+    R = '../'
+    cn, near = LP_COUNTIES[county]
+    url = f'{stem}-{county}'
+    bp = PAGES[base]
+    items = bp['items'] or AREA[county]['jobs']
+    if stem == 'flat-roof-repairs':
+        items = ['Flat roof leak repairs', 'Repairs to cracked, blistered or worn coverings', 'Flat roofs on extensions, garages and dormers', 'Flat roof replacement', 'Flashings, upstands and edge trims', 'Roof lights and flat roof windows']
+    faq = [(f'Do you do {label.lower()} across {cn}?', f'Yes. We cover all of {AREA[county]["places"]}. Call {TEL_H} and we’ll confirm.'),
+           ('Do you give free quotes?', 'Yes. We take a proper look first so the quote is accurate and fair, with no hidden costs.'),
+           ('How fast can you come out?', 'Usually within a few hours for emergencies, depending on where you are. We’re available 24/7.'),
+           ('Is your work insured and guaranteed?', 'Yes, all our work is fully insured and guaranteed.')]
+    title = f'{label} {cn} | Free Quotes, 24/7 | JRG Roofing'
+    desc = f'{label} in {cn} by JRG Roofing. {blurb} Fully insured, available 24/7. Call {TEL_H} for a free quote.'
+    s = head(R, title, desc, url + '/', [faq_ld(faq), crumbs_ld([('Home', ''), (LABEL[base], base), (f'{label} {cn}', url)]), svc_ld(label, cn, url)]) + header(R, base)
+    s += sub_hero(R, base, f'{label} {cn}', f'JRG Roofing · {cn}', f'{e(label)} <em>{e(cn)}</em>',
+                  f'{blurb} Local roofers covering all of {cn}. Free quotes and available 24/7.', f'{label} {cn}',
+                  f'<div class="rv" style="--d:3">{checks(["Available 24/7", "Fully insured and guaranteed", f"Free quotes across {cn}"])}</div>',
+                  tag=f'<p class="m-tag">{e(label)} · serving {e(cn)}</p>')
+    s += marq(['Available 24/7', 'Fully insured', 'Free quotes', cn, label])
+    intro = bp['intro'] if stem != 'flat-roof-repairs' else [
+        'Flat roofs on extensions, garages and dormers are one of the most common sources of leaks. Water sits on the surface, coverings crack and blister with age, and joints around flashings and roof lights open up.',
+        'We find where the water is getting in, repair it properly and tell you honestly if the roof is due for replacement.']
+    s += f"""<section class="sec light"><div class="wrap split">
+<div><div class="sec-head rv" style="margin-bottom:0"><p class="eyebrow">{e(label)} in {e(cn)}</p><h2 class="h2">{e(label)} you can rely on in <em>{e(cn)}</em></h2>{''.join(f'<p>{e(x)}</p>' for x in intro)}<p>{e(AREA[county]['intro'][0])}</p></div>
+<div class="cta-row rv"><a class="btn btn-dark" href="#quote">Get a free quote {ARR}</a><a class="btn btn-line" href="tel:{TEL}">Call {TEL_H}</a></div></div>
+<div class="fig-col frame rv r"><div class="fig">{img(R, base, f'{label} by JRG Roofing in {cn}')}</div></div>
+</div></section>
+<section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">What we do</p><h2 class="h2">{e(label)} services in <em>{e(cn)}</em></h2></div><div class="card wide rv"><ul class="tick cols">{''.join(f'<li>{CHECK}<span>{e(x)}</span></li>' for x in items)}</ul></div></div></section>
+"""
+    s += why_sec(R, cn)
+    s += band(R, f'Need {e(label.lower())} in {e(cn)}?', 'Call now – our 24/7 team is ready to help.', 'Talk to our team')
+    s += faq_sec(f'{e(label)} {e(cn)} <em>FAQ</em>', faq)
+    s += area_chips(R, near, f'{label} near you')
+    s += contact_sec(R, f'{label} {cn}') + footer(R)
+    write(url, s)
+
+def areas_hub():
+    R = '../'
+    s = head(R, 'Areas We Cover | Roofers Dublin, Kildare, Wicklow & Laois | JRG Roofing', 'JRG Roofing covers all of Dublin, Kildare, Wicklow and Laois – roof repairs, emergency leaks, gutters, chimneys and new roofs. Find your area.', 'areas/') + header(R, 'areas')
+    s += sub_hero(R, 'jrg-roofing-work-03', 'Areas we cover', 'Areas we cover', 'Roofers across <em>Dublin &amp; Kildare</em>', f'Based in Naas, Kildare and available 24/7 across {AREAS}. Find your area below.', 'Areas', tag='<p class="m-tag">Local roofing contractors serving Dublin &amp; Kildare</p>')
+    grp = [('Counties', ['dublin', 'kildare', 'wicklow', 'laois', 'naas']), ('Dublin regions', ['south-dublin', 'north-dublin', 'inner-dublin', 'dublin-3', 'dublin-4', 'dublin-6']),
+           ('Dublin towns & suburbs', [x for x in AREA_ORDER if x not in ('dublin', 'kildare', 'wicklow', 'laois', 'naas', 'south-dublin', 'north-dublin', 'inner-dublin', 'dublin-3', 'dublin-4', 'dublin-6')])]
+    s += '<section class="sec light"><div class="wrap">' + ''.join(f'<div class="sec-head rv" style="margin:{"0" if i == 0 else "40px"} 0 18px"><h2 class="h2" style="font-size:clamp(24px,2.4vw,32px)">{t}</h2></div><div class="grid g4">{"".join(f"<a class={chr(34)}area rv{chr(34)} href={chr(34)}{R}roofers-{a}/{chr(34)}><h3>{PIN}{e(AREA[a][chr(110)+chr(97)+chr(109)+chr(101)])}</h3><p>{e(AREA[a][chr(112)+chr(108)+chr(97)+chr(99)+chr(101)+chr(115)])}</p></a>" for a in sl)}</div>' for i, (t, sl) in enumerate(grp)) + '</div></section>\n'
+    s += '<section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Popular services</p><h2 class="h2">Roofing services in <em>Dublin &amp; Kildare</em></h2></div>' + ''.join(
+        f'<div class="sec-head c rv" style="margin:24px 0 14px"><h3>{cn}</h3></div><ul class="chips links rv" style="justify-content:center">{"".join(f"<li><a href={chr(34)}{R}{st}-{c}/{chr(34)}>{e(lab)} {cn}</a></li>" for st, lab, _, _ in SVC_LP)}</ul>'
+        for c, (cn, _) in LP_COUNTIES.items()) + '</div></section>\n'
+    s += contact_sec(R, 'Areas') + footer(R)
+    write('areas', s)
+
+def privacy():
+    R = '../'
+    s = head(R, 'Privacy Policy | JRG Roofing', 'How JRG Roofing collects, uses and protects the personal information you share with us through this website.', 'privacy-policy/') + header(R, 'privacy-policy')
+    s += f"""<main id="main">
+<section class="hero hero-sub" style="padding-bottom:56px"><div class="hero-bg" style="background-image:url({R}assets/img/t/jrg-roofing-work-06.webp)"></div><div class="wrap"><nav class="crumbs rv" aria-label="Breadcrumb"><a href="{R}">Home</a><span>›</span><span>Privacy Policy</span></nav><h1 class="split-w">Privacy <em>Policy</em></h1></div></section>
+<section class="sec light"><div class="wrap"><div class="prose">
+<p>This policy explains how JRG Roofing (“we”, “us”), Naas, Co. Kildare, Ireland, handles personal information collected through www.jrgroofing.ie. We are the data controller for this information. Contact: <a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:{TEL}">+353 85 222 2047</a>.</p>
+<h2>What we collect</h2>
+<p>When you request a quote, we collect the details you enter: your name, phone number, email address (optional), town or area, the service you need and any details you add. If you contact us by phone, WhatsApp or email, we receive the information you choose to share.</p>
+<h2>Why we use it</h2>
+<p>We use your details only to respond to your enquiry, arrange a visit, give you a quote and carry out any work you ask us to do. Our legal basis is taking steps at your request before entering into a contract, and our legitimate interest in replying to enquiries. We do not sell your information or use it for unrelated marketing.</p>
+<h2>Who processes it</h2>
+<p>Quote requests sent through the website form are delivered to our inbox by Web3Forms, a form-delivery service. If you choose to send your request by WhatsApp, it is handled by WhatsApp (Meta). This website is hosted by Vercel, and web fonts are loaded from Google Fonts, which means your browser connects to Google’s servers. These providers may process data outside the EEA under appropriate safeguards.</p>
+<h2>Cookies</h2>
+<p>This website does not use advertising or analytics cookies. If that changes, we will update this policy and ask for your consent where required.</p>
+<h2>How long we keep it</h2>
+<p>We keep enquiry details for as long as needed to deal with your request and any resulting work, and for as long as required for our accounts and legal obligations.</p>
+<h2>Your rights</h2>
+<p>You can ask us for a copy of your information, ask us to correct or delete it, or object to how we use it, by emailing <a href="mailto:{MAIL}">{MAIL}</a>. You also have the right to complain to the Data Protection Commission (www.dataprotection.ie).</p>
+</div></div></section>
+""" + contact_sec(R, 'Privacy Policy') + footer(R)
+    write('privacy-policy', s)
+
+def notfound():
+    R = '/'
+    s = head(R, 'Page not found | JRG Roofing', 'The page you are looking for could not be found.', '404') + header(R, '')
+    s = s.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">')
+    s += f"""<main id="main"><section class="hero hero-sub" style="padding-bottom:64px"><div class="hero-bg" style="background-image:url({R}assets/img/t/jrg-roofing-work-06.webp)"></div><div class="wrap">
+<p class="eyebrow">Error 404</p><h1>Sorry, that page <em>isn’t here</em></h1><p class="lead">The page may have moved. Try one of these, or call us on <a href="tel:{TEL}" style="color:#fff">{TEL_H}</a>.</p>
+<div class="hero-btns"><a class="btn btn-red" href="/">Go to the home page</a><a class="btn btn-ghost" href="/roof-repairs">Roof repairs</a><a class="btn btn-ghost" href="/contact">Contact us</a></div></div></section>
+""" + footer(R)
+    open(os.path.join(HERE, '404.html'), 'w', encoding='utf-8').write(fix_links(s))
+
 if __name__ == '__main__':
     home()
     for slug in PAGES: service(slug)
-    gallery(); contact(); accessibility()
-    urls = [''] + [s + '/' for s in PAGES] + ['gallery/', 'contact/', 'accessibility-statement/']
+    gallery(); contact(); accessibility(); privacy(); areas_hub(); notfound()
+    for i, a in enumerate(AREA_ORDER): area_page(a, i)
+    for c in LP_COUNTIES:
+        for st, lab, base, blurb in SVC_LP: lp_page(st, lab, base, blurb, c)
+    urls = ([''] + list(PAGES) + ['roofers-' + a for a in AREA_ORDER] + [f'{st}-{c}' for c in LP_COUNTIES for st, *_ in SVC_LP]
+            + ['areas', 'gallery', 'contact', 'privacy-policy', 'accessibility-statement'])
     open(os.path.join(HERE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    open(os.path.join(HERE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
     print('built', len(urls), 'pages')

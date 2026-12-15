@@ -5,7 +5,7 @@
 
   // To have enquiries emailed straight to the inbox, paste a Web3Forms access key here (web3forms.com).
   // While it is empty the form opens WhatsApp (or the visitor's email app) with the details filled in.
-  var FORM_KEY = '';
+  var FORM_KEY = '4e29857d-fb0b-467f-b257-5e17e24e5cb8';
   var WA = '353852222047';
   var MAIL = 'info@jrgroofing.ie';
   var TEL = '<a href="tel:+353852222047">085 222 2047</a>';
