@@ -737,3 +737,6 @@ a.area:hover h3{color:var(--red)}
 @media(min-width:1101px) and (max-width:1320px){.hdr-g .st{display:none}.hdr-tel span{display:none}}
 @media(min-width:1101px){.nav a,.nav button{padding:10px 9px}.hdr-g{margin-left:12px}}
 .nav a,.nav button{white-space:nowrap}
+.vid{display:block;width:100%;max-width:860px;margin:0 auto 22px;border-radius:var(--r-lg);aspect-ratio:848/478;object-fit:cover;background:var(--navy-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.brands-h{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#6b7280)}
+.chips.brands li{background:#fff;border:1px solid rgba(10,20,40,.12);font-weight:700;letter-spacing:.02em}

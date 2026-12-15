@@ -6,7 +6,7 @@ from content_areas import AREAS as AREA, ORDER as AREA_ORDER, SVC_LP, LP_COUNTIE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.jrgroofing.ie/'
-V = '9'
+V = '10'
 HERO_TAG = '<p class="m-tag">Roofers based in Naas, serving Kildare, Dublin, Laois &amp; Wicklow</p>'
 RATING, REVIEWS, GUARANTEE = '4.8', '28', '10-year guarantee'
 # 3 real Google review quotes: (quote, first name, town). Leave empty until JRG supplies them – never invent.
@@ -193,6 +193,7 @@ PAGES = {
  mid='Need Velux window repairs in Kildare, Dublin and beyond? Contact our team today.',
  list_h='Our Range of <em>Velux Window Services</em>', list_p='',
  items=['Velux roof window installation and repairs', 'Velux flat roof windows', 'Electric Velux windows'],
+ list_note='We fit and repair Velux and Fakro roof windows, with the right flashing kit for slate or tile roofs.',
  blocks=[('Expert Velux Window Installation and Repair', ['Our specialists handle every aspect of installation and maintenance. From new Velux fittings to resealing and glass replacement, we’ve got it covered. Each window is fitted securely with attention to insulation and weatherproofing. We can also upgrade older units for better light and airflow. You’ll notice the difference immediately: warmer rooms and brighter spaces.']),
          ('Why Choose JRG Roofing for Velux Fittings', ['We focus on getting every detail right, from placement to sealing. Our goal is to make your new windows look like they’ve always been part of your home. We use only genuine Velux parts for durability and safety. With expert installation and honest pricing, you’ll get the quality you expect without stress. Trust JRG Roofing for light-filled, lasting results.'])],
  end_h='Get a free quote on Velux windows from JRG Roofing.', end_p='Roof windows, flat roof windows and electric models, installed and repaired.',
@@ -291,7 +292,7 @@ HOME_FAQ = [
  ('Can you fix or replace my gutters completely?', 'We do both. Sometimes a small repair is enough, other times full replacement makes more sense.'),
  ('Are your jobs insured?', 'Yes, all our work is fully insured and guaranteed.'),
 ]
-GALLERY = ['jrg-roofing-work-%02d' % n for n in range(1, 23)]
+GALLERY = ['jrg-roofing-work-%02d' % n for n in list(range(23, 53)) + list(range(1, 23))]
 GALLERY_ALT = {f'jrg-roofing-work-{k:02d}': v for k, v in {
  1: 'Roof windows fitted in a slate roof', 2: 'Three roof windows set into a concrete tile roof',
  3: 'JRG Roofing team re-roofing the back of a semi-detached house from scaffolding', 4: 'Scaffolding up at the back of a house for roof work',
@@ -303,7 +304,44 @@ GALLERY_ALT = {f'jrg-roofing-work-{k:02d}': v for k, v in {
  15: 'New ridge batten being fitted on a tiled roof', 16: 'Ridge tile fixed over a dry ridge roll',
  17: 'Two JRG Roofing roofers fitting a dry ridge on a tiled roof', 18: 'Old concrete tiles and new membrane during a re-roof',
  19: 'Roofline and verge on a pebble-dashed house', 20: 'Re-fixed ridge tiles on a house roof with hills in the distance',
- 21: 'Finished ridge line on a concrete tile roof', 22: 'New dry-fix ridge tiles on a concrete tile roof'}.items()}
+ 21: 'Finished ridge line on a concrete tile roof', 22: 'New dry-fix ridge tiles on a concrete tile roof',
+ 23: 'JRG Roofing roofer cutting new battens around Velux roof windows on red breathable membrane',
+ 24: 'Two JRG Roofing roofers battening a re-roof around new Velux windows',
+ 25: 'New natural slate roof on a rear extension, seen from the scaffold', 26: 'Freshly laid slates on an extension roof, seen from above',
+ 27: 'JRG Roofing team replacing a flat roof over a bathroom extension', 28: 'Two JRG Roofing roofers in hi-vis rebuilding the flashing around a red-brick chimney',
+ 29: 'JRG Roofing roofer climbing to a chimney on a red-brick terrace', 30: 'Chimney stack with a new rendered cap and flue cowls',
+ 31: 'New rendered chimney cap, seen from the roof', 32: 'Re-pointed ridge and new coping on a Victorian slate roof',
+ 33: 'Ridge tiles re-pointed on a concrete tile roof', 34: 'Two JRG Roofing roofers fixing battens over new yellow breathable membrane',
+ 35: 'JRG Roofing roofer with a nail gun battening a re-roof', 36: 'New breathable membrane and battens on a re-roof, seen from the ridge',
+ 37: 'Old perished roofing felt and rotten battens found during a re-roof', 38: 'Roof stripped back to the trusses with new membrane going on',
+ 39: 'Roofer slating a rear extension roof', 40: 'Re-roofing a rear extension from a scaffold tower',
+ 41: 'Re-roof under way on a bungalow, with scaffolding on the gable', 42: 'Three roof windows in a new slate roof',
+ 43: 'Velux windows going in on a re-roof with new membrane and battens', 44: 'Slate roof with seven roof windows before JRG Roofing replaced it',
+ 45: 'Old slates being stripped off around roof windows', 46: 'Re-roof under way around roof windows, with scaffold and ladder',
+ 47: 'New membrane and battens on a lean-to extension roof', 48: 'Dry verge system with new white fascia and gutter',
+ 49: 'JRG Roofing roofers repairing a roof and gutter on a semi-detached house', 50: 'JRG Roofing van on site while a roofer works on the ridge',
+ 51: 'The JRG Roofing van – new roofs, flat roofs, dry verge, fascia, soffit, guttering and Velux windows',
+ 52: 'JRG Roofing van loaded with ladders and timber'}.items()}
+HOME_PREV = ['jrg-roofing-work-%02d' % n for n in (23, 25, 28, 30, 27, 34, 44, 49)]
+BRANDS = ['Velux', 'Fakro', 'IKO', 'Tegral', 'Alu-thermo']
+def pics(*ns): return ['jrg-roofing-work-%02d' % n for n in ns]
+SVC_GAL = {
+ 'roofing': pics(23, 25, 34, 36, 38, 26, 49, 28),
+ 'roof-repairs': pics(37, 33, 32, 49, 50, 27, 46, 20),
+ 'emergency-roof-repair': pics(37, 49, 50, 46, 27, 11),
+ 'new-roofs': pics(25, 26, 38, 34, 35, 36, 41, 24),
+ 'flat-roofs': pics(27, 47, 39, 40),
+ 'chimneys': pics(28, 30, 31, 29, 32, 18),
+ 'velux-windows': pics(44, 45, 24, 23, 43, 42, 46, 1),
+ 'roof-gutter-repair': pics(49, 48, 33, 19),
+ 'fascia-soffits-gutters': pics(48, 19, 49, 33),
+ 'valley-repairs': pics(38, 32, 33, 36),
+}
+VIDEO = lambda R: f'<video class="vid rv" src="{R}assets/video/jrg-re-roof.mp4" poster="{R}assets/video/jrg-re-roof.webp" autoplay muted loop playsinline preload="metadata" aria-label="Video of the JRG Roofing team re-roofing a terraced house"></video>'
+def svc_gal(R, slug, where=''):
+    if slug not in SVC_GAL: return ''
+    vid = VIDEO(R) if slug in ('new-roofs', 'roofing') else ''
+    return f'<section class="sec dark"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Recent jobs</p><h2 class="h2">{e(LABEL[slug])} <em>by our team{e(where)}</em></h2><p>Real photos from JRG Roofing jobs.</p></div>{vid}{gal(R, SVC_GAL[slug], "prev rv")}<div class="cta-row rv" style="justify-content:center"><a class="btn btn-ghost" href="{R}gallery/">Browse the full gallery {ARR}</a></div></div></section>\n'
 
 # ---------------------------------------------------------------- shared chunks
 def head(R, title, desc, path, ld=None, pre=''):
@@ -499,9 +537,10 @@ def home():
 {HERO_TAG}{qcard('Home')}</div></section>
 {marq([l for _, l, _ in SERVICES[1:]])}
 <section class="sec light" id="about"><div class="wrap split">
-<div class="fig-col frame rv l"><div class="fig tall">{img(R, 'jrg-roofing-work-05', 'A JRG Roofing roofer on a roof being re-felted and battened', sizes='(max-width:980px) 92vw, 560px')}<div class="fig-badge"><b>{SHIELD}</b><span>Fully insured roofing team<small>Naas, Kildare · available 24/7</small></span></div></div></div>
+<div class="fig-col frame rv l"><div class="fig tall">{img(R, 'jrg-roofing-work-51', GALLERY_ALT['jrg-roofing-work-51'], sizes='(max-width:980px) 92vw, 560px')}<div class="fig-badge"><b>{SHIELD}</b><span>Fully insured &amp; guaranteed<small>Naas, Kildare · available 24/7</small></span></div></div></div>
 <div><div class="sec-head rv"><p class="eyebrow">Your local roofing contractor</p><h2 class="h2">Straight-talking roofers, <em>solid workmanship</em></h2><p>At JRG Roofing, we’ve spent years fixing, fitting and maintaining roofs across Dublin, Kildare, Wicklow and Laois. Our team knows the Irish weather doesn’t wait, so neither do we. We’re available 24 hours a day for emergencies and all the jobs in between.</p><p>People call us because we keep things simple. We show up when we say we will, do the work properly, and leave your home safe and tidy. From roof leaks and storm damage to new builds and attic insulation, every job gets the same care and attention.</p></div>
 <div class="note rv"><p>We’ve seen every kind of roof there is, and we treat each one as if it’s our own. Good work lasts, and that’s what we’re known for.</p></div>
+<p class="brands-h rv">Quality products we fit</p><ul class="chips brands rv">{''.join(f'<li>{b}</li>' for b in BRANDS)}</ul>
 <div class="cta-row rv"><a class="btn btn-dark" href="#quote">Get a free quote {ARR}</a><a class="btn btn-line" href="gallery/">See our work</a></div></div>
 </div></section>
 <section class="sec paper" id="services"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Our roofing services</p><h2 class="h2">Roofing services across <em>Kildare, Dublin, Laois &amp; Wicklow</em></h2><p>From roof leaks and storm damage to new builds and attic insulation, every job gets the same care and attention. Explore our services below.</p></div><div class="grid g3">{cards}</div></div></section>
@@ -512,8 +551,8 @@ def home():
 </div></section>
 <section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Why people call us</p><h2 class="h2">We keep things simple. <em>Good work lasts.</em></h2><p>We show up when we say we will, do the work properly, and leave your home safe and tidy.</p></div><div class="grid g4">{''.join(f'<div class="card rv" style="--d:{i}"><span class="ico">{icn}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (icn, h, p) in enumerate(why))}</div></div></section>
 {band(R, 'Got a leak or storm damage?', f'Get in touch now — our 24/7 team is ready to help across Dublin, Kildare, Laois and Wicklow.', 'Emergency call-outs')}<section class="sec dark" id="process"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">How it works</p><h2 class="h2">From your first call to <em>a roof done right</em></h2><p>We keep things simple, so you know what to expect at each stage.</p></div><div class="steps">{''.join(f'<div class="step rv" style="--d:{i}"><span class="num">{i + 1:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(steps))}</div></div></section>
-<section class="sec dark" id="projects" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Our work</p><h2 class="h2">See our roofing work <em>for yourself</em></h2><p>Photos from JRG Roofing jobs – re-roofs, repairs, ridge and valley work, roof windows and more.</p></div>
-{gal(R, GALLERY[:8], 'prev rv')}
+<section class="sec dark" id="projects" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Our work</p><h2 class="h2">See our roofing work <em>for yourself</em></h2><p>Real photos from JRG Roofing jobs – re-roofs, slate roofs, chimneys, flat roofs, Velux windows and repairs.</p></div>
+{gal(R, HOME_PREV, 'prev rv')}
 <div class="cta-row rv" style="justify-content:center"><a class="btn btn-ghost" href="gallery/">Browse the full gallery {ARR}</a></div></div></section>
 <section class="sec light" id="areas"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">Areas we cover</p><h2 class="h2">Roofers based in Naas, covering <em>Kildare, Dublin, Laois &amp; Wicklow</em></h2><p>Available in Kildare, Dublin, Laois, Wicklow and the surrounding areas. Not sure if we cover you? Call us and we’ll confirm.</p></div><div class="grid g4">{''.join(f'<a class="area rv" style="--d:{i}" href="roofers-{sl}/"><h3>{PIN}{a}</h3><p>{e(p)}</p></a>' for i, (sl, a, p) in enumerate(areas))}</div><ul class="chips links rv" style="justify-content:center;margin-top:26px">{''.join(f'<li><a href="roofers-{a}/">{e(AREA[a]["name"])}</a></li>' for a in AREA_ORDER[4:])}</ul><div class="cta-row rv" style="justify-content:center;margin-top:22px"><a class="btn btn-line" href="areas/">All areas we cover {ARR}</a></div></div></section>
 {reviews_sec(R, 'paper')}{faq_sec('JRG Roofing <em>FAQ</em>', HOME_FAQ, 'light')}{contact_sec(R, 'Home')}''' + footer(R)
@@ -542,6 +581,7 @@ def service(slug):
     s += f'''<section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">What we do</p><h2 class="h2">{p['list_h']}</h2>{f"<p>{e(p['list_p'])}</p>" if p['list_p'] else ''}</div>{lst}{note}</div></section>
 <section class="sec light"><div class="wrap"><div class="grid g2">{''.join(f'<div class="card rv" style="--d:{i}"><span class="ico">{(SPARK, SHIELD)[i]}</span><h3>{e(h)}</h3>{"".join(f"<p>{e(x)}</p>" for x in ps)}</div>' for i, (h, ps) in enumerate(p['blocks']))}</div></div></section>
 '''
+    s += svc_gal(R, slug)
     s += band(R, e(p['end_h']), e(p['end_p']))
     s += faq_sec(e(p['faq_h']).replace(' FAQ', ' <em>FAQ</em>'), p['faq'])
     others = [x for x in SERVICES if x[0] != slug]
@@ -620,7 +660,8 @@ def area_page(slug, idx):
            ('Do you repair flat roofs as well as pitched roofs?', 'Yes. We handle slate, tile and flat roofs, including flat roofs on extensions, garages and dormers.')]
     title = f'Roofers {n} | Roof Repairs {n} | JRG Roofing'
     desc = f'Local roofers in {n}. JRG Roofing for roof repairs, emergency leaks, gutters, fascia & soffits, chimneys and new roofs in {a["places"]}. Free quotes, 24/7. Call {TEL_H}.'
-    g = lambda k: GALLERY[(idx * 3 + k) % len(GALLERY)]
+    pool = [x for x in GALLERY if min(size(x)) >= 1000]
+    g = lambda k: pool[(idx * 3 + k) % len(pool)]
     s = head(R, title, desc, url + '/', [faq_ld(faq), crumbs_ld([('Home', ''), ('Areas', 'areas'), (f'Roofers {n}', url)]), svc_ld('Roofing', n, url)]) + header(R, 'areas')
     dr = a.get('drive')
     lead = (f'JRG Roofing is based right here in Naas. ' if slug == 'naas' else f'We’re based in Naas, {dr} from {n}. ' if dr else '') + \
@@ -684,6 +725,7 @@ def lp_page(stem, label, base, blurb, county):
 </div></section>
 <section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">What we do</p><h2 class="h2">{e(label)} services in <em>{e(cn)}</em></h2></div><div class="card wide rv"><ul class="tick cols">{''.join(f'<li>{CHECK}<span>{e(x)}</span></li>' for x in items)}</ul></div></div></section>
 """
+    s += svc_gal(R, base)
     s += why_sec(R, cn)
     s += reviews_sec(R)
     s += band(R, f'Need {e(label.lower())} in {e(cn)}?', 'Call now – our 24/7 team is ready to help.', 'Talk to our team')
@@ -718,7 +760,7 @@ def about():
              ('You get a fair quote', 'A free, accurate quote with the timeline explained before any work begins.'),
              ('We do the work properly', 'Solid workmanship, reliable materials, your home left safe and tidy – and our 10-year guarantee.')]
     s += f"""<section class="sec light"><div class="wrap split">
-<div class="fig-col frame rv l"><div class="fig tall">{img(R, 'jrg-roofing-work-17', GALLERY_ALT['jrg-roofing-work-17'], sizes='(max-width:980px) 92vw, 560px')}<div class="fig-badge"><b>{SHIELD}</b><span>Fully insured &amp; registered<small>Based in Naas, Co. Kildare</small></span></div></div></div>
+<div class="fig-col frame rv l"><div class="fig tall">{img(R, 'jrg-roofing-work-28', GALLERY_ALT['jrg-roofing-work-28'], sizes='(max-width:980px) 92vw, 560px')}<div class="fig-badge"><b>{SHIELD}</b><span>Fully insured &amp; registered<small>Based in Naas, Co. Kildare</small></span></div></div></div>
 <div><div class="sec-head rv"><p class="eyebrow">Who we are</p><h2 class="h2">Roofers from Naas, <em>doing it properly</em></h2>
 <p>JRG Roofing is run by James and his team from Naas, Co. Kildare. We fix, fit and maintain roofs across Kildare, Dublin, Laois and Wicklow, for homeowners, landlords and businesses.</p>
 <p>People call us because we keep things simple. We show up when we say we will, take a proper look before we quote, do the work properly and leave your home safe and tidy. The Irish weather doesn’t wait, so neither do we – we’re available 24/7 for emergencies.</p></div>
@@ -727,7 +769,7 @@ def about():
 <section class="sec paper"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">What we do</p><h2 class="h2">Every kind of roof, <em>big job or small</em></h2></div>
 <div class="card wide rv"><ul class="tick cols">{''.join(f'<li>{CHECK}<span>{e(l)}</span></li>' for _, l, _ in SERVICES[1:])}</ul></div></div></section>
 <section class="sec dark" id="process"><div class="wrap"><div class="sec-head c rv"><p class="eyebrow">How a job runs</p><h2 class="h2">From your first call to <em>a roof done right</em></h2></div><div class="steps">{''.join(f'<div class="step rv" style="--d:{i}"><span class="num">{i + 1:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(steps))}</div></div></section>
-<section class="sec dark" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">The team at work</p><h2 class="h2">Our roofers <em>on the job</em></h2></div>{gal(R, ['jrg-roofing-work-03', 'jrg-roofing-work-06', 'jrg-roofing-work-17', 'jrg-roofing-work-04', 'jrg-roofing-work-05', 'jrg-roofing-work-14', 'jrg-roofing-work-15', 'jrg-roofing-work-20'], 'prev rv')}</div></section>
+<section class="sec dark" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">The team at work</p><h2 class="h2">Our roofers <em>on the job</em></h2></div>{VIDEO(R)}{gal(R, pics(23, 51, 29, 27, 34, 49, 35, 50, 24, 17, 3, 6), 'prev rv')}</div></section>
 """
     s += why_sec(R, 'Kildare and Dublin') + reviews_sec(R) + contact_sec(R, 'About') + footer(R)
     write('about', s)
