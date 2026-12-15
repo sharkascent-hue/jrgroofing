@@ -6,11 +6,15 @@ from content_areas import AREAS as AREA, ORDER as AREA_ORDER, SVC_LP, LP_COUNTIE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.jrgroofing.ie/'
-V = '10'
+V = '11'
 HERO_TAG = '<p class="m-tag">Roofers based in Naas, serving Kildare, Dublin, Laois &amp; Wicklow</p>'
 RATING, REVIEWS, GUARANTEE = '4.8', '28', '10-year guarantee'
 # 3 real Google review quotes: (quote, first name, town). Leave empty until JRG supplies them – never invent.
-TESTIMONIALS = []
+TESTIMONIALS = [
+ ('James and team done a great job, very thorough, talks you through works to be carried out plus photos and videos of initial damage and repairs. Gives you great confidence!', 'Mike K.', 'Google review'),
+ ('James from JRG roofing cleaned gutters at back of house. Very efficient and professional service, also advised of a broken tile that wasnt aware of. Would highly recommend', 'Mary C.', 'Google review'),
+ ('Very efficient, tidy and professional. Highly recommended. Easy lads to deal with', 'Fionn E.', 'Google review')]
+EXPERIENCE = 'Over 20 years’ experience'
 GREVIEWS = 'https://maps.app.goo.gl/XJyvudPr72qR9xpT7'
 TEL, TEL_H = '+353852222047', '085 222 2047'
 MAIL = 'info@jrgroofing.ie'
@@ -81,7 +85,7 @@ PAGES = {
  h1='Roofing', alt='A JRG Roofing roofer fitting battens on a pitched roof',
  lead='Need roof repairs in Kildare, Dublin and beyond? Call JRG Roofing today for your free quote.',
  h2='Trusted Roofing for <em>Homes and Businesses</em>',
- intro=['We take pride in solid, reliable work that stands up to Irish weather. From roof repairs to full replacements, our team brings skill and care to every job. We’ve worked across Dublin, Kildare, Wicklow and Laois for years, earning trust through honest service and lasting results. Every project gets our full attention, no shortcuts, no hidden costs.',
+ intro=['We take pride in solid, reliable work that stands up to Irish weather. From roof repairs to full replacements, our team brings skill and care to every job. We’ve worked across Dublin, Kildare, Wicklow and Laois for over 20 years, earning trust through honest service and lasting results. Every project gets our full attention, no shortcuts, no hidden costs.',
         'Our roofers are hands-on, experienced and easy to talk to. We focus on clean work, fair pricing, and roofs built to last. When you call us, you get real advice from local roofers who know their trade.'],
  mid='Looking for trusted roofing contractors Dublin and Wicklow homeowners recommend? Get in touch now.',
  list_h='What We <em>Do Best</em>', list_p='Our services include:',
@@ -101,7 +105,7 @@ PAGES = {
  mid='Upgrade your home with a durable new roof — book your consultation now.',
  list_h='New Roof Services <em>We Provide</em>', list_p='',
  items=['New Roof Installation', 'Slate and Tile Roof Fitting', 'Flat Roof Construction', 'Roof Replacement and Re-roofing', 'Roof Inspections and Maintenance'],
- blocks=[('Expert Roofing Contractors You Can Rely On', ['Our roofing contractors in Dublin and Kildare have years of experience fitting new roofs on homes of all styles. We make sure every detail is right, from the underlay to the finishing ridge. Quality materials and skilled work mean fewer future issues and better insulation. We handle everything on-site, so you can relax knowing your roof is in safe hands. From start to finish, our goal is a roof that protects your home and looks great doing it.']),
+ blocks=[('Expert Roofing Contractors You Can Rely On', ['Our roofing contractors in Dublin and Kildare have over 20 years of experience fitting new roofs on homes of all styles. We make sure every detail is right, from the underlay to the finishing ridge. Quality materials and skilled work mean fewer future issues and better insulation. We handle everything on-site, so you can relax knowing your roof is in safe hands. From start to finish, our goal is a roof that protects your home and looks great doing it.']),
          ('Built for Strength, Style, and Longevity', ['Every roof we install is built to handle Ireland’s weather. We use proven methods and materials that last for decades, not just years. Our team pays close attention to structure, ventilation, and finish so you get a roof that performs as well as it looks. From family homes and extensions to a new build, we’ll tailor the design to suit. With JRG Roofing, you can trust that every roof stands strong, year after year.'])],
  end_h='Contact our roofing contractors for expert advice on your new roof.', end_p='',
  faq_h='New Roofs FAQ', faq=GENERAL_FAQ),
@@ -111,7 +115,7 @@ PAGES = {
  h1='Roof Repairs', alt='A roofer replacing slates during a roof repair',
  lead='For fast and reliable roof repairs, contact JRG Roofing — your local roofing specialists.',
  h2='Reliable Roof Repairs <em>That Last</em>',
- intro=['We handle all kinds of roof repairs, from minor leaks to full restorations. Our team has years of experience across Dublin, Kildare, Laois and Wicklow, bringing care and attention to every project. When you call us, you get a roofer who shows up on time, explains things clearly, and fixes your roof properly.',
+ intro=['We handle all kinds of roof repairs, from minor leaks to full restorations. Our team has over 20 years of experience across Dublin, Kildare, Laois and Wicklow, bringing care and attention to every project. When you call us, you get a roofer who shows up on time, explains things clearly, and fixes your roof properly.',
         'We’ve built our name on honest work and lasting results. Roof repairs Dublin homeowners rely on aren’t just about patching problems; they’re about prevention, too. We’ll inspect, advise, and repair using durable materials that stand up to Irish weather. If you need skilled roofers in Wicklow or roofers in Laois you can depend on, we’re ready to help.'],
  mid='Looking for roofers Wicklow or Laois homeowners trust? Get in touch with JRG Roofing now.',
  list_h='Offering Professional <em>Roof Repair Services</em>', list_p='',
@@ -189,7 +193,7 @@ PAGES = {
  lead='Bring natural light into your home — call JRG Roofing for Velux installation.',
  h2='Brighten Your Home with <em>Quality Velux Windows</em>',
  intro=['Velux windows are the perfect way to add light and style to your home. At JRG Roofing, we handle everything from installation to Velux repairs Dublin customers rely on. Our team fits Velux roof windows and Velux flat roof windows that blend beautifully into any home. We supply electric Velux windows for those who want easy operation and modern comfort.',
-        'Every fitting is watertight, energy-efficient, and built to last. We’ve been installing Velux windows for years, and we also carry out quick Velux window repairs. Whatever you need, we’ll make sure your roof light looks and performs perfectly.'],
+        'Every fitting is watertight, energy-efficient, and built to last. We’ve been installing Velux windows for over 20 years, and we also carry out quick Velux window repairs. Whatever you need, we’ll make sure your roof light looks and performs perfectly.'],
  mid='Need Velux window repairs in Kildare, Dublin and beyond? Contact our team today.',
  list_h='Our Range of <em>Velux Window Services</em>', list_p='',
  items=['Velux roof window installation and repairs', 'Velux flat roof windows', 'Electric Velux windows'],
@@ -424,11 +428,11 @@ def marq(items=None):
     cells = [f'<a href="{GREVIEWS}" target="_blank" rel="noopener">{GSMALL}<b>{RATING} ★</b><span>{REVIEWS} Google reviews</span></a>',
              f'<div>{SHIELD}<b>Fully insured</b><span>&amp; registered</span></div>',
              f'<div>{DOC}<b>{GUARANTEE}</b><span>on our work</span></div>',
-             f'<div>{PIN}<b>Based in Naas</b><span>Kildare, Dublin, Laois &amp; Wicklow</span></div>',
+             f'<div>{PIN}<b>20+ years’ experience</b><span>Based in Naas, Kildare</span></div>',
              f'<div>{CLOCK}<b>24/7 call-outs</b><span>Free quotes</span></div>']
     return '<div class="trustbar"><div class="wrap">' + ''.join(cells) + '</div></div>\n'
 def chips():
-    return '<ul class="hchips">' + ''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in ['Based in Naas', 'Fully insured', GUARANTEE.capitalize(), 'Free quotes', '24/7 emergency call-outs']) + '</ul>'
+    return '<ul class="hchips">' + ''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in ['20+ years’ experience', 'Based in Naas', 'Fully insured', GUARANTEE.capitalize(), 'Free quotes', '24/7 emergency call-outs']) + '</ul>'
 def reviews_sec(R, cls='light'):
     if TESTIMONIALS:
         inner = '<div class="grid g3">' + ''.join(f'<figure class="card rv review" style="--d:{i}"><div class="stars">★★★★★</div><blockquote>“{e(q)}”</blockquote><figcaption>{e(n)}, {e(t)}</figcaption></figure>' for i, (q, n, t) in enumerate(TESTIMONIALS)) + '</div>'
@@ -518,7 +522,7 @@ def home():
         f'<a class="svc rv" style="--d:{i % 3}" href="{sl}/">{img(R, sl, lab + " by JRG Roofing", thumb=True)}<span class="n">{i + 1:02d}</span><h3>{e(lab)}</h3><p>{e(blurb)}</p><span class="more">Explore {e(lab.lower().replace("velux", "Velux"))} {ARR0}</span></a>'
         for i, (sl, lab, blurb) in enumerate(SERVICES[1:]))
     why = [(CLOCK, 'Available 24/7', 'The Irish weather doesn’t wait, so neither do we. We’re available 24 hours a day for emergencies and all the jobs in between.'),
-           (SHIELD, 'Fully insured', 'All our work is fully insured and guaranteed.'),
+           (SHIELD, 'Over 20 years’ experience', 'Fully insured, with a 10-year guarantee on our work and over 20 years in the trade.'),
            (DOC, 'Accurate, fair quotes', 'We take a proper look first so the quote we give is accurate and fair.'),
            (HOME, 'Safe and tidy', 'We show up when we say we will, do the work properly, and leave your home safe and tidy.')]
     steps = [('Call or message us', 'Tell us about the leak, the damage or the job you’re planning. We’re available 24/7.'),
@@ -528,7 +532,7 @@ def home():
     areas = [('kildare', 'Kildare', 'Our home county – we’re based in Naas.'), ('dublin', 'Dublin', 'Roof repairs, new roofs and 24/7 call-outs.'), ('laois', 'Laois', 'Repairs, re-roofs and chimneys across Laois.'), ('wicklow', 'Wicklow', 'Storm repairs, gutters and new roofs.')]
     s += f'''<main id="main">
 <section class="hero"><div class="hero-bg" style="background-image:url(assets/img/jrg-roofing-work-03.webp)"></div><div class="wrap hero-grid"><div>
-<p class="rv"><span class="pill"><i class="pulse"></i>Available 24/7 · Fully insured · {GUARANTEE}</span></p>
+<p class="rv"><span class="pill"><i class="pulse"></i>Available 24/7 · {EXPERIENCE} · {GUARANTEE}</span></p>
 <p class="eyebrow rv" style="--d:1">Roofers based in Naas · also covering Dublin, Laois &amp; Wicklow</p>
 <h1 class="split-w">Roofers in <em>Naas &amp; Kildare</em></h1>
 <p class="lead rv" style="--d:2">Honest work, done right. JRG Roofing is a Naas roofing contractor fixing, fitting and maintaining roofs across Kildare, Dublin, Laois and Wicklow – roof repairs, flat roofs, chimneys, gutters and new roofs. Free quotes, available 24/7.</p>
@@ -538,7 +542,7 @@ def home():
 {marq([l for _, l, _ in SERVICES[1:]])}
 <section class="sec light" id="about"><div class="wrap split">
 <div class="fig-col frame rv l"><div class="fig tall">{img(R, 'jrg-roofing-work-51', GALLERY_ALT['jrg-roofing-work-51'], sizes='(max-width:980px) 92vw, 560px')}<div class="fig-badge"><b>{SHIELD}</b><span>Fully insured &amp; guaranteed<small>Naas, Kildare · available 24/7</small></span></div></div></div>
-<div><div class="sec-head rv"><p class="eyebrow">Your local roofing contractor</p><h2 class="h2">Straight-talking roofers, <em>solid workmanship</em></h2><p>At JRG Roofing, we’ve spent years fixing, fitting and maintaining roofs across Dublin, Kildare, Wicklow and Laois. Our team knows the Irish weather doesn’t wait, so neither do we. We’re available 24 hours a day for emergencies and all the jobs in between.</p><p>People call us because we keep things simple. We show up when we say we will, do the work properly, and leave your home safe and tidy. From roof leaks and storm damage to new builds and attic insulation, every job gets the same care and attention.</p></div>
+<div><div class="sec-head rv"><p class="eyebrow">Your local roofing contractor</p><h2 class="h2">Straight-talking roofers, <em>solid workmanship</em></h2><p>At JRG Roofing, we’ve spent over 20 years fixing, fitting and maintaining roofs across Dublin, Kildare, Wicklow and Laois. Our team knows the Irish weather doesn’t wait, so neither do we. We’re available 24 hours a day for emergencies and all the jobs in between.</p><p>People call us because we keep things simple. We show up when we say we will, do the work properly, and leave your home safe and tidy. From roof leaks and storm damage to new builds and attic insulation, every job gets the same care and attention.</p></div>
 <div class="note rv"><p>We’ve seen every kind of roof there is, and we treat each one as if it’s our own. Good work lasts, and that’s what we’re known for.</p></div>
 <p class="brands-h rv">Quality products we fit</p><ul class="chips brands rv">{''.join(f'<li>{b}</li>' for b in BRANDS)}</ul>
 <div class="cta-row rv"><a class="btn btn-dark" href="#quote">Get a free quote {ARR}</a><a class="btn btn-line" href="gallery/">See our work</a></div></div>
@@ -635,7 +639,7 @@ def accessibility():
 
 # ---------------------------------------------------------------- area pages (SEO + Google Ads landing pages)
 WHY4 = [(CLOCK, 'Available 24/7', 'Leaks and storm damage don’t wait, so neither do we. Call any time, day or night.'),
-        (SHIELD, 'Fully insured', 'All our work is fully insured and guaranteed.'),
+        (SHIELD, 'Over 20 years’ experience', 'Fully insured, with a 10-year guarantee on our work and over 20 years in the trade.'),
         (DOC, 'Accurate, fair quotes', 'We take a proper look first, so the price we give is accurate and fair. No hidden costs.'),
         (HOME, 'Safe and tidy', 'We show up when we say we will, do the work properly and leave your home safe and tidy.')]
 def why_sec(R, where):
@@ -750,7 +754,7 @@ def areas_hub():
 
 def about():
     R = '../'
-    s = head(R, 'About JRG Roofing | Roofers Based in Naas, Kildare', f'JRG Roofing is a roofing contractor based in Naas, Co. Kildare. Fully insured and registered, {GUARANTEE} and rated {RATING} on Google. Covering Kildare, Dublin, Laois and Wicklow.', 'about/',
+    s = head(R, 'About JRG Roofing | Roofers Based in Naas, Kildare', f'JRG Roofing is a roofing contractor based in Naas, Co. Kildare. Over 20 years’ experience, fully insured and registered, {GUARANTEE} and rated {RATING} on Google. Covering Kildare, Dublin, Laois and Wicklow.', 'about/',
              [crumbs_ld([('Home', ''), ('About', 'about')])]) + header(R, 'about')
     s += sub_hero(R, 'jrg-roofing-work-06', 'About', 'About JRG Roofing', 'About <em>JRG Roofing</em>',
                   'Straight-talking roofers based in Naas, Co. Kildare. Honest work, done right – across Kildare, Dublin, Laois and Wicklow.', 'About', f'<div class="rv" style="--d:3">{chips()}</div>')
@@ -762,7 +766,7 @@ def about():
     s += f"""<section class="sec light"><div class="wrap split">
 <div class="fig-col frame rv l"><div class="fig tall">{img(R, 'jrg-roofing-work-28', GALLERY_ALT['jrg-roofing-work-28'], sizes='(max-width:980px) 92vw, 560px')}<div class="fig-badge"><b>{SHIELD}</b><span>Fully insured &amp; registered<small>Based in Naas, Co. Kildare</small></span></div></div></div>
 <div><div class="sec-head rv"><p class="eyebrow">Who we are</p><h2 class="h2">Roofers from Naas, <em>doing it properly</em></h2>
-<p>JRG Roofing is run by James and his team from Naas, Co. Kildare. We fix, fit and maintain roofs across Kildare, Dublin, Laois and Wicklow, for homeowners, landlords and businesses.</p>
+<p>JRG Roofing is run by James and his team from Naas, Co. Kildare, with over 20 years’ experience in the trade. We fix, fit and maintain roofs across Kildare, Dublin, Laois and Wicklow, for homeowners, landlords and businesses.</p>
 <p>People call us because we keep things simple. We show up when we say we will, take a proper look before we quote, do the work properly and leave your home safe and tidy. The Irish weather doesn’t wait, so neither do we – we’re available 24/7 for emergencies.</p></div>
 <div class="note rv"><p>We’ve seen every kind of roof there is, and we treat each one as if it’s our own. Good work lasts, and that’s what we’re known for.</p></div></div>
 </div></section>
