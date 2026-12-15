@@ -740,3 +740,14 @@ a.area:hover h3{color:var(--red)}
 .vid{display:block;width:100%;max-width:860px;margin:0 auto 22px;border-radius:var(--r-lg);aspect-ratio:848/478;object-fit:cover;background:var(--navy-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .brands-h{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#6b7280)}
 .chips.brands li{background:#fff;border:1px solid rgba(10,20,40,.12);font-weight:700;letter-spacing:.02em}
+/* town pages on phones: H1 + one intro line first, form straight under it */
+.hero-sub .lead-2{margin-top:-6px}
+@media (max-width:680px){
+  .hero-town .hero-grid>.m-tag{display:none}
+  .hero-town .hero-grid .crumbs,.hero-town .hero-grid .eyebrow{display:none}
+  .hero-town .hero-grid h1{order:-3;font-size:clamp(30px,8.6vw,36px);line-height:1.05;margin:0 0 8px}
+  .hero-town .hero-grid h1+.lead{order:-2;font-size:15px;line-height:1.45;margin:0 0 14px;color:#d5dbe6}
+  .hero-town .hero-grid>.qcard,.hero-town .hero-grid>.qcard.z{order:-1}
+  .hero-town .hero-grid .lead-2{margin-top:0}
+}
+@media (max-width:680px){.hero-town.hero{padding-top:calc(71px + 26px)}}

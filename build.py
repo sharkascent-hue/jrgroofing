@@ -6,7 +6,7 @@ from content_areas import AREAS as AREA, ORDER as AREA_ORDER, SVC_LP, LP_COUNTIE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.jrgroofing.ie/'
-V = '11'
+V = '12'
 HERO_TAG = '<p class="m-tag">Roofers based in Naas, serving Kildare, Dublin, Laois &amp; Wicklow</p>'
 RATING, REVIEWS, GUARANTEE = '4.8', '28', '10-year guarantee'
 # 3 real Google review quotes: (quote, first name, town). Leave empty until JRG supplies them – never invent.
@@ -493,11 +493,11 @@ def img(R, name, alt, thumb=False, sizes='(max-width:980px) 92vw, 580px', lazy=T
 def gal(R, names, extra='', start=1):
     return f'<div class="gal {extra}" data-lb>' + ''.join(
         f'<a href="{R}assets/img/{n}.webp">{img(R, n, GALLERY_ALT.get(n, f"Roofing work by JRG Roofing – photo {i}"), thumb=True)}</a>' for i, n in enumerate(names, start)) + '</div>'
-def sub_hero(R, bg, crumb, eyebrow, h1, lead, page, extra='', tag=None):
+def sub_hero(R, bg, crumb, eyebrow, h1, lead, page, extra='', tag=None, lead2='', cls=''):
     return f'''<main id="main">
-<section class="hero hero-sub"><div class="hero-bg" style="background-image:url({R}assets/img/{bg}.webp)"></div><div class="wrap hero-grid"><div>
+<section class="hero hero-sub{cls}"><div class="hero-bg" style="background-image:url({R}assets/img/{bg}.webp)"></div><div class="wrap hero-grid"><div>
 <nav class="crumbs rv" aria-label="Breadcrumb"><a href="{R}">Home</a><span>›</span><span>{e(crumb)}</span></nav>
-<p class="eyebrow rv">{eyebrow}</p><h1 class="split-w">{h1}</h1><p class="lead rv" style="--d:2">{e(lead)}</p>{extra}
+<p class="eyebrow rv">{eyebrow}</p><h1 class="split-w">{h1}</h1><p class="lead rv" style="--d:2">{e(lead)}</p>{f'<p class="lead lead-2 rv" style="--d:2">{e(lead2)}</p>' if lead2 else ''}{extra}
 <div class="hero-btns rv" style="--d:4">{call_btns()}</div></div>
 {tag or HERO_TAG}{qcard(page)}</div></section>
 '''
@@ -668,11 +668,12 @@ def area_page(slug, idx):
     g = lambda k: pool[(idx * 3 + k) % len(pool)]
     s = head(R, title, desc, url + '/', [faq_ld(faq), crumbs_ld([('Home', ''), ('Areas', 'areas'), (f'Roofers {n}', url)]), svc_ld('Roofing', n, url)]) + header(R, 'areas')
     dr = a.get('drive')
-    lead = (f'JRG Roofing is based right here in Naas. ' if slug == 'naas' else f'We’re based in Naas, {dr} from {n}. ' if dr else '') + \
-           f'Honest advice and solid workmanship for roof repairs, emergency leaks, flat roofs, gutters, chimneys and new roofs in {n}. Free quotes and available 24/7.'
-    s += sub_hero(R, g(0), f'Roofers {n}', f'Roofing contractor · {a["region"]}', f'Roofers in <em>{e(n)}</em>', lead, f'Roofers {n}',
+    rest = f'Honest advice and solid workmanship for roof repairs, emergency leaks, flat roofs, gutters, chimneys and new roofs in {n}.'
+    first = ('JRG Roofing is based right here in Naas – local roofers, free quotes, 24/7.' if slug == 'naas'
+             else f'We’re based in Naas, {dr} from {n} – free quotes, 24/7.' if dr else f'Local roofers covering all of {n} – free quotes, 24/7.')
+    s += sub_hero(R, g(0), f'Roofers {n}', f'Roofing contractor · {a["region"]}', f'Roofers in <em>{e(n)}</em>', first, f'Roofers {n}',
                   f'<div class="rv" style="--d:3">{chips()}</div>',
-                  tag=f'<p class="m-tag">Roofers based in Naas, serving {e(n)}</p>')
+                  tag=f'<p class="m-tag">Roofers based in Naas, serving {e(n)}</p>', lead2=rest, cls=' hero-town')
     s += marq()
     s += f"""<section class="sec light"><div class="wrap split">
 <div><div class="sec-head rv" style="margin-bottom:0"><p class="eyebrow">Roofing in {e(n)}</p><h2 class="h2">Your local roofers in <em>{e(n)}</em></h2>{''.join(f'<p>{e(x)}</p>' for x in a['intro'])}</div>
