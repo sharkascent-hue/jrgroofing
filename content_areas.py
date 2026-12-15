@@ -170,9 +170,108 @@ SVC_LP = [
  ('velux-windows', 'Velux Windows', 'velux-windows', 'Velux roof windows supplied, installed and repaired – including leaking, older and electric models.'),
  ('chimney-repair', 'Chimney Repairs', 'chimneys', 'Chimney inspections, repointing, lead flashing repairs, new caps and complete rebuilds.'),
  ('new-roofs', 'New Roofs', 'new-roofs', 'New roofs and re-roofs in slate, tile and flat roof systems – strong, weatherproof and built to last.'),
- ('flat-roof-repairs', 'Flat Roof Repairs', 'roof-repairs', 'Leaking flat roofs on extensions, garages and dormers repaired or replaced.'),
+ ('flat-roof-repairs', 'Flat Roof Repairs', 'flat-roofs', 'Leaking flat roofs on extensions, garages and dormers repaired or replaced.'),
 ]
 LP_COUNTIES = {
  'dublin': ('Dublin', ['south-dublin', 'north-dublin', 'inner-dublin', 'dublin-4', 'dublin-6', 'dublin-3', 'swords', 'lucan', 'tallaght', 'malahide', 'rathfarnham', 'blanchardstown']),
  'kildare': ('Kildare', ['naas', 'kildare', 'rathcoole', 'lucan', 'wicklow', 'laois']),
 }
+
+# ---- Kildare towns + west Dublin (Kildare-first ads). 'drive' = rough drive time from our base in Naas.
+AREAS.update({
+'newbridge': dict(name='Newbridge', region='Co. Kildare', drive='about 15 minutes', places='Newbridge, Athgarvan and the Curragh',
+  intro=['Newbridge is Kildare’s biggest town, and most of its homes are on estates built from the 1970s right up to the 2000s, with older terraces and town houses around Main Street and Eyre Street.',
+         'On estate houses the jobs we see most are slipped concrete tiles, loose ridge tiles after a storm, tired timber fascias and gutters that sag or leak at the joints. Houses out towards the Curragh are more exposed and take more wind.'],
+  jobs=['Concrete tile and ridge repairs', 'Gutter, fascia and soffit replacement', 'Storm damage and leak repairs', 'Flat roofs on extensions', 'Velux windows', 'Re-roofs'],
+  near=['naas', 'kildare-town', 'kilcullen', 'athy', 'kildare']),
+'maynooth': dict(name='Maynooth', region='Co. Kildare', drive='about 25 minutes', places='Maynooth and the surrounding area',
+  intro=['Maynooth mixes older stone and slate houses in the town centre with large estates around the edge, and plenty of rented houses because of the university.',
+         'Older Maynooth houses often need slate, chimney and lead work, while the estates need ridge, gutter and fascia repairs. Landlords use us for quick, tidy repairs between tenants.'],
+  jobs=['Slate and chimney repairs on older houses', 'Ridge tile repairs', 'Gutters, fascia and soffits', 'Leak repairs for landlords', 'Velux windows on attic conversions', 'Re-roofs'],
+  near=['leixlip', 'celbridge', 'kilcock', 'kildare']),
+'celbridge': dict(name='Celbridge', region='Co. Kildare', drive='about 25 minutes', places='Celbridge and Straffan',
+  intro=['Celbridge has a historic village centre with period houses near Castletown, surrounded by estates of every age along the Liffey.',
+         'Period houses need careful slate, lead and chimney work, matched to what’s already there. On the estates we mostly replace tiles, re-bed ridges and renew gutters, fascias and soffits.'],
+  jobs=['Slate, lead and chimney repairs', 'Ridge and hip re-bedding', 'Gutters, fascia and soffits', 'Flat roofs on extensions', 'Velux windows', 'Storm damage'],
+  near=['leixlip', 'maynooth', 'clane', 'lucan']),
+'leixlip': dict(name='Leixlip', region='Co. Kildare', drive='about 25 minutes', places='Leixlip and Confey',
+  intro=['Leixlip is mostly family homes on estates like Confey and Leixlip Gate, plus older houses around Main Street and the bridge.',
+         'Many of these roofs are now 30 to 50 years old, so we see worn felt, cracked tiles, leaking valleys and tired fascias. We repair what can be repaired and tell you honestly when a re-roof makes more sense.'],
+  jobs=['Tile and valley repairs', 'Felt and leak repairs', 'Fascia and soffit replacement', 'Gutter repairs', 'Chimney flashing', 'Re-roofs'],
+  near=['celbridge', 'maynooth', 'lucan', 'castleknock']),
+'clane': dict(name='Clane', region='Co. Kildare', drive='about 15 minutes', places='Clane and the surrounding countryside',
+  intro=['Clane is close to us in Naas. The village has newer estates around the centre and plenty of bungalows and one-off houses out in the countryside.',
+         'Rural houses and bungalows are more exposed, so wind damage to slates, ridges and flashings is common. We also do a lot of gutters, fascias and chimney repairs in the area.'],
+  jobs=['Bungalow roof repairs', 'Wind damage to slates and ridges', 'Chimney repairs', 'Gutters, fascia and soffits', 'Attic insulation', 'New roofs'],
+  near=['naas', 'sallins', 'prosperous', 'celbridge']),
+'sallins': dict(name='Sallins', region='Co. Kildare', drive='under 10 minutes', places='Sallins and along the canal',
+  intro=['Sallins is just down the road from our base in Naas, so we can usually be there fast. Most homes are newer estates around the village and along the Grand Canal, with some older houses in the centre.',
+         'Typical jobs are leaking gutters, ridge tiles loosened by storms, flat roofs on extensions and Velux windows on attic conversions.'],
+  jobs=['Leak and storm repairs', 'Ridge tile repairs', 'Gutter repairs', 'Flat roofs on extensions', 'Velux windows', 'Fascia and soffits'],
+  near=['naas', 'clane', 'newbridge', 'kildare']),
+'kildare-town': dict(name='Kildare Town', region='Co. Kildare', drive='about 20 minutes', places='Kildare Town and the Curragh',
+  intro=['Kildare Town has older town houses and terraces around the square, newer estates on the outskirts and plenty of houses out on the open ground near the Curragh.',
+         'Homes near the Curragh catch strong winds with little shelter, which lifts tiles and ridges and works at flashings. We secure storm damage quickly and fix the cause so it doesn’t keep coming back.'],
+  jobs=['Wind and storm damage repairs', 'Ridge and verge repairs', 'Slate and tile replacement', 'Chimney repairs', 'Gutters, fascia and soffits', 'Re-roofs'],
+  near=['newbridge', 'monasterevin', 'rathangan', 'kildare']),
+'athy': dict(name='Athy', region='Co. Kildare', drive='about 35 minutes', places='Athy and south Kildare',
+  intro=['Athy is a market town on the River Barrow with plenty of older town houses and terraces, estates around the edge and farmhouses and bungalows in the surrounding countryside.',
+         'Older Athy roofs often need slate, chimney and lead work, and farmhouses and bungalows get the full force of the weather. We handle all of it, from a single slipped slate to a complete re-roof.'],
+  jobs=['Slate and chimney repairs', 'Farmhouse and bungalow roofs', 'Lead flashing', 'Gutters, fascia and soffits', 'Storm damage', 'New roofs'],
+  near=['kilcullen', 'newbridge', 'laois', 'kildare']),
+'kilcock': dict(name='Kilcock', region='Co. Kildare', drive='about 30 minutes', places='Kilcock and the surrounding area',
+  intro=['Kilcock is a canal town on the Kildare–Meath border, with older houses around the harbour and Main Street and a lot of newer estates.',
+         'We repair leaks, replace slipped tiles, renew gutters and fascias and fit Velux windows for attic conversions across the town.'],
+  jobs=['Leak repairs', 'Tile and ridge repairs', 'Gutters, fascia and soffits', 'Velux windows', 'Chimney repairs', 'Re-roofs'],
+  near=['maynooth', 'prosperous', 'celbridge', 'kildare']),
+'kilcullen': dict(name='Kilcullen', region='Co. Kildare', drive='about 15 minutes', places='Kilcullen and the surrounding countryside',
+  intro=['Kilcullen sits on the Liffey just south of Naas, with older houses in the town, estates around it and lots of bungalows and one-off homes in the countryside.',
+         'Bungalows and rural houses take a lot of wind, so slipped slates, loose ridge tiles and damaged flashings are common. Being so close, we can usually get to you quickly.'],
+  jobs=['Bungalow roof repairs', 'Slate and ridge repairs', 'Chimney and flashing repairs', 'Gutters, fascia and soffits', 'Attic insulation', 'New roofs'],
+  near=['naas', 'newbridge', 'athy', 'wicklow']),
+'monasterevin': dict(name='Monasterevin', region='Co. Kildare', drive='about 25 minutes', places='Monasterevin and west Kildare',
+  intro=['Monasterevin, where the canal meets the Barrow, has old stone and slate houses in the town, newer estates and farms around it.',
+         'Older roofs here need careful slate, lead and chimney work, and newer homes need gutters, fascias and ridge repairs. Every job gets the same care.'],
+  jobs=['Slate and lead repairs', 'Chimney repairs', 'Ridge tile repairs', 'Gutters, fascia and soffits', 'Farmhouse roofs', 'Re-roofs'],
+  near=['kildare-town', 'rathangan', 'laois', 'kildare']),
+'prosperous': dict(name='Prosperous', region='Co. Kildare', drive='about 20 minutes', places='Prosperous and Allenwood',
+  intro=['Prosperous is a village in north Kildare with estates around the centre and many one-off houses and bungalows on open ground towards the bog.',
+         'Open, flat land means a lot of wind, so storm damage to ridges, verges and slates is the most common call-out. We also do gutters, fascias and chimney work.'],
+  jobs=['Storm and wind damage', 'Ridge and verge repairs', 'Bungalow roofs', 'Gutters, fascia and soffits', 'Chimney repairs', 'New roofs'],
+  near=['clane', 'kilcock', 'naas', 'kildare']),
+'rathangan': dict(name='Rathangan', region='Co. Kildare', drive='about 30 minutes', places='Rathangan and the surrounding countryside',
+  intro=['Rathangan is a small town in west Kildare with older houses in the town, a few estates and plenty of farmhouses and bungalows out in the countryside.',
+         'We repair leaks and storm damage, fix chimneys, renew gutters and fascias and put new roofs on houses and farm buildings.'],
+  jobs=['Leak and storm repairs', 'Farmhouse and bungalow roofs', 'Chimney repairs', 'Gutters, fascia and soffits', 'Attic insulation', 'New roofs'],
+  near=['kildare-town', 'monasterevin', 'newbridge', 'kildare']),
+'saggart': dict(name='Saggart', region='South West Dublin', drive='about 15 minutes', places='Saggart, Co. Dublin',
+  intro=['Saggart is just off the N7, about 15 minutes from us in Naas. The old village is surrounded by newer estates, with homes higher up towards the Dublin Mountains catching more wind and rain.',
+         'We repair slipped tiles and ridges, leaking gutters, fascias and flat roofs on extensions, and we can usually get to you quickly for a leak.'],
+  jobs=['Tile and ridge repairs', 'Storm damage', 'Gutters, fascia and soffits', 'Flat roofs on extensions', 'Velux windows', 'Re-roofs'],
+  near=['citywest', 'rathcoole', 'newcastle', 'tallaght']),
+'citywest': dict(name='Citywest', region='South West Dublin', drive='about 15 minutes', places='Citywest, Co. Dublin',
+  intro=['Citywest is mostly modern estates, apartments and business parks, just off the N7 and around 15 minutes from our base in Naas.',
+         'Newer roofs still need attention: gutters get blocked or come loose, ridges and verges loosen in storms and flat roofs over extensions and garages start to leak. We fix them for homeowners, landlords and businesses.'],
+  jobs=['Gutter repairs and cleaning', 'Ridge and verge repairs', 'Flat roof repairs', 'Leak investigation', 'Fascia and soffits', 'Velux windows'],
+  near=['saggart', 'tallaght', 'rathcoole', 'clondalkin']),
+'newcastle': dict(name='Newcastle', region='South West Dublin', drive='about 20 minutes', places='Newcastle, Co. Dublin',
+  intro=['Newcastle in south west Dublin is a village with newer estates and many one-off houses on the surrounding farmland, about 20 minutes from us in Naas.',
+         'Open countryside means more wind, so we see a lot of ridge, verge and slate damage after storms, along with gutter, fascia and chimney repairs.'],
+  jobs=['Storm damage repairs', 'Ridge and verge repairs', 'Slate and tile replacement', 'Chimney repairs', 'Gutters, fascia and soffits', 'New roofs'],
+  near=['rathcoole', 'saggart', 'lucan', 'celbridge']),
+})
+AREAS['rathcoole']['places'] = 'Rathcoole, Co. Dublin'
+AREAS['rathcoole']['drive'] = 'about 15 minutes'
+AREAS['rathcoole']['near'] = ['saggart', 'citywest', 'newcastle', 'clondalkin', 'kildare']
+AREAS['naas']['drive'] = 'right here in Naas'
+AREAS['naas']['near'] = ['sallins', 'clane', 'kilcullen', 'newbridge', 'kildare']
+AREAS['kildare']['near'] = ['naas', 'newbridge', 'kildare-town', 'maynooth', 'celbridge', 'leixlip', 'clane', 'sallins', 'athy', 'kilcock', 'kilcullen', 'monasterevin', 'prosperous', 'rathangan']
+for k in ('lucan', 'clondalkin', 'tallaght'):
+    AREAS[k]['drive'] = {'lucan': 'about 20 minutes', 'clondalkin': 'about 20 minutes', 'tallaght': 'about 20 minutes'}[k]
+KILDARE_TOWNS = ['naas', 'newbridge', 'kildare-town', 'maynooth', 'celbridge', 'leixlip', 'clane', 'sallins', 'athy', 'kilcock', 'kilcullen', 'monasterevin', 'prosperous', 'rathangan']
+WEST_DUBLIN = ['lucan', 'clondalkin', 'tallaght', 'rathcoole', 'saggart', 'citywest', 'newcastle']
+ORDER = ['kildare', 'dublin', 'laois', 'wicklow'] + KILDARE_TOWNS + ['south-dublin', 'north-dublin', 'inner-dublin', 'dublin-3', 'dublin-4', 'dublin-6'] + WEST_DUBLIN + \
+        ['ballsbridge', 'blackrock', 'blanchardstown', 'castleknock', 'dalkey', 'dun-laoghaire', 'howth', 'malahide', 'monkstown', 'ranelagh', 'rathfarnham', 'rathgar', 'rathmines', 'sandyford', 'swords']
+assert sorted(ORDER) == sorted(AREAS), set(AREAS) ^ set(ORDER)
+LP_COUNTIES['kildare'] = ('Kildare', KILDARE_TOWNS)
+LP_COUNTIES['dublin'] = ('Dublin', ['south-dublin', 'north-dublin', 'inner-dublin'] + WEST_DUBLIN + ['dublin-4', 'dublin-6', 'swords', 'malahide'])

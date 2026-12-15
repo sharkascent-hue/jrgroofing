@@ -2,43 +2,205 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/index", "destination": "/", "permanent": true },
-    { "source": "/about", "destination": "/", "permanent": true },
-    { "source": "/about-us", "destination": "/", "permanent": true },
-    { "source": "/blank", "destination": "/", "permanent": true },
-    { "source": "/services", "destination": "/roofing", "permanent": true },
-    { "source": "/our-services", "destination": "/roofing", "permanent": true },
-    { "source": "/contact-us", "destination": "/contact", "permanent": true },
-    { "source": "/quote", "destination": "/contact", "permanent": true },
-    { "source": "/free-quote", "destination": "/contact", "permanent": true },
-    { "source": "/get-a-quote", "destination": "/contact", "permanent": true },
-    { "source": "/reviews", "destination": "/", "permanent": true },
-    { "source": "/testimonials", "destination": "/", "permanent": true },
-    { "source": "/our-work", "destination": "/gallery", "permanent": true },
-    { "source": "/projects", "destination": "/gallery", "permanent": true },
-    { "source": "/portfolio", "destination": "/gallery", "permanent": true },
-    { "source": "/areas-we-cover", "destination": "/areas", "permanent": true },
-    { "source": "/service-areas", "destination": "/areas", "permanent": true },
-    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
-    { "source": "/chimney-repairs", "destination": "/chimneys", "permanent": true },
-    { "source": "/chimney-repair", "destination": "/chimneys", "permanent": true },
-    { "source": "/gutters", "destination": "/roof-gutter-repair", "permanent": true },
-    { "source": "/gutter-repair", "destination": "/roof-gutter-repair", "permanent": true },
-    { "source": "/guttering", "destination": "/roof-gutter-repair", "permanent": true },
-    { "source": "/fascia-soffits", "destination": "/fascia-soffits-gutters", "permanent": true },
-    { "source": "/fascias-soffits", "destination": "/fascia-soffits-gutters", "permanent": true },
-    { "source": "/velux", "destination": "/velux-windows", "permanent": true },
-    { "source": "/emergency-roof-repairs", "destination": "/emergency-roof-repair", "permanent": true },
-    { "source": "/emergency", "destination": "/emergency-roof-repair", "permanent": true },
-    { "source": "/roof-repair", "destination": "/roof-repairs", "permanent": true },
-    { "source": "/new-roof", "destination": "/new-roofs", "permanent": true },
-    { "source": "/valley-repair", "destination": "/valley-repairs", "permanent": true },
-    { "source": "/attic-insulation", "destination": "/insulation", "permanent": true },
-    { "source": "/roofers-dun-laoire", "destination": "/roofers-dun-laoghaire", "permanent": true },
-    { "source": "/roofers-rathfarham", "destination": "/roofers-rathfarnham", "permanent": true },
-    { "source": "/roofers-dublin-south", "destination": "/roofers-south-dublin", "permanent": true },
-    { "source": "/roofers-dublin-north", "destination": "/roofers-north-dublin", "permanent": true },
-    { "source": "/roofers-dublin-city", "destination": "/roofers-inner-dublin", "permanent": true }
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blank",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/roofing",
+      "permanent": true
+    },
+    {
+      "source": "/our-services",
+      "destination": "/roofing",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/quote",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/free-quote",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/get-a-quote",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/reviews",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/our-work",
+      "destination": "/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/areas-we-cover",
+      "destination": "/areas",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas",
+      "destination": "/areas",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/chimney-repairs",
+      "destination": "/chimneys",
+      "permanent": true
+    },
+    {
+      "source": "/chimney-repair",
+      "destination": "/chimneys",
+      "permanent": true
+    },
+    {
+      "source": "/gutters",
+      "destination": "/roof-gutter-repair",
+      "permanent": true
+    },
+    {
+      "source": "/gutter-repair",
+      "destination": "/roof-gutter-repair",
+      "permanent": true
+    },
+    {
+      "source": "/guttering",
+      "destination": "/roof-gutter-repair",
+      "permanent": true
+    },
+    {
+      "source": "/fascia-soffits",
+      "destination": "/fascia-soffits-gutters",
+      "permanent": true
+    },
+    {
+      "source": "/fascias-soffits",
+      "destination": "/fascia-soffits-gutters",
+      "permanent": true
+    },
+    {
+      "source": "/velux",
+      "destination": "/velux-windows",
+      "permanent": true
+    },
+    {
+      "source": "/emergency-roof-repairs",
+      "destination": "/emergency-roof-repair",
+      "permanent": true
+    },
+    {
+      "source": "/emergency",
+      "destination": "/emergency-roof-repair",
+      "permanent": true
+    },
+    {
+      "source": "/roof-repair",
+      "destination": "/roof-repairs",
+      "permanent": true
+    },
+    {
+      "source": "/new-roof",
+      "destination": "/new-roofs",
+      "permanent": true
+    },
+    {
+      "source": "/valley-repair",
+      "destination": "/valley-repairs",
+      "permanent": true
+    },
+    {
+      "source": "/attic-insulation",
+      "destination": "/insulation",
+      "permanent": true
+    },
+    {
+      "source": "/roofers-dun-laoire",
+      "destination": "/roofers-dun-laoghaire",
+      "permanent": true
+    },
+    {
+      "source": "/roofers-rathfarham",
+      "destination": "/roofers-rathfarnham",
+      "permanent": true
+    },
+    {
+      "source": "/roofers-dublin-south",
+      "destination": "/roofers-south-dublin",
+      "permanent": true
+    },
+    {
+      "source": "/roofers-dublin-north",
+      "destination": "/roofers-north-dublin",
+      "permanent": true
+    },
+    {
+      "source": "/roofers-dublin-city",
+      "destination": "/roofers-inner-dublin",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/flat-roof",
+      "destination": "/flat-roofs",
+      "permanent": true
+    },
+    {
+      "source": "/flat-roofing",
+      "destination": "/flat-roofs",
+      "permanent": true
+    },
+    {
+      "source": "/roofers-kildare-town-centre",
+      "destination": "/roofers-kildare-town",
+      "permanent": true
+    }
   ]
 }
